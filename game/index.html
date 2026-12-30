@@ -55,6 +55,8 @@ function draw(){x.clearRect(0,0,W,H);
  x.strokeStyle='rgba(255,255,255,.5)';for(let i=0;i<28;i++){x.beginPath();x.moveTo((i*67)%W,(i*113)%H);x.lineTo((i*67+40)%W,(i*113+18)%H);x.stroke()}
  x.fillStyle='#123a6b';x.fillRect(0,0,14,H);x.fillRect(W-14,0,14,H);x.fillStyle='#e23a4e';x.fillRect(14,0,3,H);x.fillRect(W-17,0,3,H);
  x.fillStyle='rgba(18,58,107,.75)';x.font='bold 13px system-ui';x.textAlign='center';x.fillText('★ CURLING CLASH ARENA ★',W/2,H-14);
+ let vg=x.createRadialGradient(W/2,H/2,180,W/2,H/2,520);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(4,20,50,.45)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<40;i++){x.beginPath();x.arc((i*97+Date.now()/80)%W,(i*61)%H,1.2,0,7);x.fill()}
 
  x.fillStyle='#ffffff55';for(let i=0;i<40;i++)x.fillRect((i*97)%W,(i*173)%H,26,2);
  [[house.r,'#3a6fd8'],[house.r*0.66,'#fff'],[house.r*0.4,'#e23a4e'],[house.r*0.16,'#fff']].forEach(([r,c])=>{
