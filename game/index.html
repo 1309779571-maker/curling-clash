@@ -14,6 +14,11 @@ small{opacity:.8;margin:6px;text-align:center}
 <small>Drag = aim + power · A/D = curl · Hold SPACE to sweep while sliding to sweep (less friction) · Closest stones score</small>
 <button id="restart">Restart match</button>
 <script>
+/* Curling Clash — single-file championship curling
+   Sections: CONFIG | Physics | Rendering | Input | AI | Scoring | Audio
+   No dependencies, no network requests, keyboard + mouse. */
+const CONFIG={ends:3,stonesPerEnd:8,friction:0.985,curl:0.012,sweepFriction:0.995,restitution:0.85};
+
 const cv=document.getElementById('c'),x=cv.getContext('2d'),W=420,H=640;
 const house={x:W/2,y:130,r:92},R=17;
 let parts=[],trail=[],stones=[],turn=0,end=1,ps=0,as=0,moving=false,aim=null,sweep=false,over=false;
