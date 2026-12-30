@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Curling Clash</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0b1e3a;color:#fff;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:radial-gradient(ellipse at 50% 0%,#1d4a7a,#07142a 70%);color:#fff;display:flex;flex-direction:column;align-items:center;min-height:100vh}
 h1{margin:10px;font-size:22px;letter-spacing:1px}#hud{display:flex;gap:16px;font-weight:700;margin-bottom:6px;flex-wrap:wrap;justify-content:center}
 canvas{background:linear-gradient(#dff3ff,#bfe6ff);border-radius:14px;touch-action:none;max-width:96vw;box-shadow:0 10px 40px #0008}
 #msg{height:24px;margin:6px;font-weight:600}button{padding:8px 18px;border:0;border-radius:20px;background:#e23a4e;color:#fff;font-weight:700;cursor:pointer}
 #power{width:min(420px,90vw);height:12px;background:#ffffff33;border-radius:6px;overflow:hidden}#pfill{height:100%;width:0;background:linear-gradient(90deg,#2e9e6b,#ffd166,#e23a4e)}
 small{opacity:.8;margin:6px;text-align:center}
 </style></head><body>
-<h1>🥌 Curling Clash</h1>
+<h1>🥌 CURLING CLASH ❄️</h1><div style='opacity:.85;font-size:13px;margin-bottom:4px'>Championship Ice · You 🔴 vs AI 🟡 · 3 Ends</div>
 <div id="hud"><span>🔴 You <b id="ps">0</b></span><span>End <b id="end">1</b>/3</span><span>🟡 AI <b id="as">0</b></span><span>Stones <b id="left">8</b></span><span>Hammer 🔨 <b id="hammer">AI</b></span></div>
 <canvas id="c" width="420" height="640"></canvas>
 <div id="msg">Drag from the stone, aim & release!</div>
@@ -51,6 +51,11 @@ let AC;function beep(f){try{AC=AC||new(window.AudioContext||webkitAudioContext)(
  let o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=0.04;
  o.connect(g).connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+0.12);o.stop(AC.currentTime+0.13)}catch(e){}}
 function draw(){x.clearRect(0,0,W,H);
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#eaf7ff');g.addColorStop(.5,'#cfeaff');g.addColorStop(1,'#a8d8f8');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='rgba(255,255,255,.5)';for(let i=0;i<28;i++){x.beginPath();x.moveTo((i*67)%W,(i*113)%H);x.lineTo((i*67+40)%W,(i*113+18)%H);x.stroke()}
+ x.fillStyle='#123a6b';x.fillRect(0,0,14,H);x.fillRect(W-14,0,14,H);x.fillStyle='#e23a4e';x.fillRect(14,0,3,H);x.fillRect(W-17,0,3,H);
+ x.fillStyle='rgba(18,58,107,.75)';x.font='bold 13px system-ui';x.textAlign='center';x.fillText('★ CURLING CLASH ARENA ★',W/2,H-14);
+
  x.fillStyle='#ffffff55';for(let i=0;i<40;i++)x.fillRect((i*97)%W,(i*173)%H,26,2);
  [[house.r,'#3a6fd8'],[house.r*0.66,'#fff'],[house.r*0.4,'#e23a4e'],[house.r*0.16,'#fff']].forEach(([r,c])=>{
   x.beginPath();x.arc(house.x,house.y,r,0,7);x.fillStyle=c;x.fill()});
