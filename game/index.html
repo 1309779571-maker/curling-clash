@@ -59,7 +59,7 @@ let AC;function beep(f){try{AC=AC||new(window.AudioContext||webkitAudioContext)(
 function draw(){x.clearRect(0,0,W,H);
  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#eaf7ff');g.addColorStop(.5,'#cfeaff');g.addColorStop(1,'#a8d8f8');x.fillStyle=g;x.fillRect(0,0,W,H);
  x.strokeStyle='rgba(255,255,255,.5)';for(let i=0;i<12;i++){x.beginPath();x.moveTo((i*67)%W,(i*113)%H);x.lineTo((i*67+40)%W,(i*113+18)%H);x.stroke()}
- x.fillStyle='#123a6b';x.fillRect(0,0,14,H);x.fillRect(W-14,0,14,H);x.fillStyle='#e23a4e';x.fillRect(14,0,3,H);x.fillRect(W-17,0,3,H);
+ x.fillStyle='#0a1e3f';for(let i=0;i<60;i++){x.fillStyle=['#ffd166','#fff','#7ec8ff','#ff8fa3'][i%4];x.beginPath();x.arc(7+(i%2)*(W-14),20+i*10,3,0,7);x.fill()}x.fillStyle='#123a6b';x.fillRect(0,0,14,H);x.fillRect(W-14,0,14,H);x.fillStyle='#e23a4e';x.fillRect(14,0,3,H);x.fillRect(W-17,0,3,H);
  x.fillStyle='rgba(18,58,107,.75)';x.font='bold 13px system-ui';x.textAlign='center';x.fillText('★ CURLING CLASH ARENA ★',W/2,H-14);
  let vg=x.createRadialGradient(W/2,H/2,180,W/2,H/2,520);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(4,20,50,.45)');x.fillStyle=vg;x.fillRect(0,0,W,H);
  x.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<40;i++){x.beginPath();x.arc((i*97+Date.now()/80)%W,(i*61)%H,1.2,0,7);x.fill()}
@@ -78,7 +78,7 @@ function draw(){x.clearRect(0,0,W,H);
   x.fillStyle='#333';x.fillRect(s.x-8,s.y-3,16,6)}
  if(aim&&cur.team=='you'&&!moving){x.setLineDash([6,6]);x.strokeStyle='#e23a4e';x.lineWidth=3;
   x.beginPath();x.moveTo(cur.x,cur.y);x.lineTo(cur.x+aim.dx*2.2,cur.y+aim.dy*2.2);x.stroke();x.setLineDash([])}
- if(sweep&&moving){x.font='28px system-ui';x.fillText('🧹',cur.x+20,cur.y)}}
+ if(over){x.fillStyle='rgba(4,20,50,.72)';x.fillRect(40,240,W-80,150);x.fillStyle='#ffd166';x.font='bold 44px system-ui';x.fillText('🏆',W/2,300);x.fillStyle='#fff';x.font='bold 26px system-ui';x.fillText(ps+' – '+as,W/2,345);x.font='16px system-ui';x.fillText(ps>as?'CHAMPION!':ps<as?'AI WINS':'DRAW',W/2,372)} if(sweep&&moving){x.font='28px system-ui';x.fillText('🧹',cur.x+20,cur.y)}}
 function loop(){physics();draw();requestAnimationFrame(loop)}loop();upd();
 function pos(e){let r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
 cv.addEventListener('pointerdown',e=>{if(moving&&cur.team=='you')sweep=true;
