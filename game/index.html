@@ -36,7 +36,7 @@ function score(){let a=stones.filter(s=>s.active&&dist(s)<house.r+R).sort((p,q)=
 function physics(){let any=false;let all=[...stones,...(moving?[cur]:[])];
  for(let s of all){if(!s.active)continue;let sp=Math.hypot(s.vx,s.vy);if(sp>0.02){any=true;
   let fr=sweep&&s===cur?0.986:0.978;s.vx*=fr;s.vy*=fr;
-  s.vx+=s.spin*0.004*(sp);s.x+=s.vx;s.y+=s.vy;if(sweep&&s===cur)trail.push({x:s.x,y:s.y});
+  s.vx+=s.spin*0.004*(sp);s.x+=s.vx;s.y+=s.vy;trail.push({x:s.x,y:s.y});if(trail.length>60)trail.shift();if(sweep&&s===cur)trail.push({x:s.x,y:s.y});
   if(s.x<R||s.x>W-R||s.y<R){s.active=false}
   if(sp<=0.05){s.vx=s.vy=0}}}
  for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){let a=all[i],b=all[j];
