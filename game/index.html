@@ -78,7 +78,7 @@ function draw(){x.clearRect(0,0,W,H);
   x.fillStyle='#333';x.fillRect(s.x-8,s.y-3,16,6)}
  if(aim&&cur.team=='you'&&!moving){x.setLineDash([6,6]);x.strokeStyle='#e23a4e';x.lineWidth=3;
   x.beginPath();x.moveTo(cur.x,cur.y);x.lineTo(cur.x+aim.dx*2.2,cur.y+aim.dy*2.2);x.stroke();x.setLineDash([])}
- if(over){x.fillStyle='rgba(4,20,50,.72)';x.fillRect(40,240,W-80,150);x.fillStyle='#ffd166';x.font='bold 44px system-ui';x.fillText('🏆',W/2,300);x.fillStyle='#fff';x.font='bold 26px system-ui';x.fillText(ps+' – '+as,W/2,345);x.font='16px system-ui';x.fillText(ps>as?'CHAMPION!':ps<as?'AI WINS':'DRAW',W/2,372)} if(sweep&&moving){x.font='28px system-ui';x.fillText('🧹',cur.x+20,cur.y)}}
+ if(over){x.fillStyle='rgba(4,20,50,.72)';x.fillRect(40,240,W-80,150);x.fillStyle='#ffd166';x.font='bold 44px system-ui';x.fillText('🏆',W/2,300);x.fillStyle='#fff';x.font='bold 26px system-ui';x.fillText(ps+' – '+as,W/2,345);x.font='16px system-ui';x.fillText(ps>as?'CHAMPION!':ps<as?'AI WINS':'DRAW',W/2,372)} if(moving){let bob=Math.sin(Date.now()/90)*3;for(let d of[-34,34]){let px=cur.x+d,py=cur.y-42+bob*(d<0?1:-1);x.fillStyle='#123a6b';x.beginPath();x.arc(px,py-14,8,0,7);x.fill();x.fillStyle=cur.team=='you'?'#e23a4e':'#f2b705';x.fillRect(px-7,py-6,14,20);x.strokeStyle='#333';x.lineWidth=3;x.beginPath();x.moveTo(px,py+8);x.lineTo(cur.x+d*.3,cur.y-16);x.stroke();x.font='16px system-ui';x.fillText('🧹',cur.x+d*.3,cur.y-12)}}}
 function loop(){physics();draw();requestAnimationFrame(loop)}loop();upd();
 function pos(e){let r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
 cv.addEventListener('pointerdown',e=>{if(moving&&cur.team=='you')sweep=true;
