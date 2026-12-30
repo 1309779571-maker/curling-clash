@@ -12,3 +12,9 @@ A complete original curling game in a single self-contained HTML file. No build 
 
 ## Controls
 Drag = aim + power · A/D = curl · Hold SPACE to sweep while sliding
+
+![make.fun](https://make.fun/badge/best-curling-game-20261228-2125.svg)
+![rank](https://make.fun/badge/best-curling-game-20261228-2125/1309779571-maker/curling-clash/rank.svg)
+![reward](https://make.fun/badge/best-curling-game-20261228-2125/1309779571-maker/curling-clash/reward.svg)
+
+Bounty: https://make.fun/bounty/best-curling-game-20261228-2125
